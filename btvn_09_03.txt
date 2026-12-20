@@ -1,0 +1,31 @@
+# Báo cáo thực hành: Đẩy image payment-service lên GHCR
+
+## 1. Thông tin cấu hình
+- Registry: `ghcr.io`
+- GitHub Username: `vipboyhn7`
+- Image & Tag: `ghcr.io/vipboyhn7/payment-service:1.0.0`
+- Quyền PAT (Classic): `write:packages` (bao gồm `read:packages`)
+
+## 2. Các câu lệnh CLI đã thực hiện
+
+### Đăng nhập GHCR bằng PAT
+```bash
+printf "Nhập GitHub PAT: " && read -rs CR_PAT && echo
+echo "$CR_PAT" | docker login ghcr.io -u vipboyhn7 --password-stdin
+unset CR_PAT
+```
+
+### Build và gắn tag theo namespace GitHub
+```bash
+docker build -t payment-service:1.0.0 .
+docker tag payment-service:1.0.0 ghcr.io/vipboyhn7/payment-service:1.0.0
+```
+
+### Push image lên GitHub Container Registry
+```bash
+docker push ghcr.io/vipboyhn7/payment-service:1.0.0
+```
+
+## 3. Đường dẫn kiểm chứng
+- Danh sách Packages: https://github.com/vipboyhn7?tab=packages
+- Chi tiết Package: https://github.com/users/vipboyhn7/packages/container/package/payment-service
